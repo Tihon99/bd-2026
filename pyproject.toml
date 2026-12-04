@@ -13,6 +13,8 @@ meta-kaggle-competitions = "src.competition_report:main"
 
 meta-kaggle-teams = "src.team_report:main"
 meta-kaggle-model = "src.model_report:main"
+meta-kaggle-community = "src.community_report:main"
+meta-kaggle-temporal = "src.temporal_report:main"
 
 [tool.setuptools.packages.find]
 include = ["src"]

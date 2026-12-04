@@ -40,8 +40,8 @@ DATE_COLUMNS = {
 TIERS = {0: "Novice", 1: "Contributor", 2: "Expert", 3: "Master", 4: "Grandmaster", 5: "Staff"}
 
 
-def _path(name: str) -> Path:
-    path = DATA_DIR / f"{name}.csv"
+def _path(name: str, data_dir: Path = DATA_DIR) -> Path:
+    path = data_dir / f"{name}.csv"
     if not path.exists():
         raise FileNotFoundError(f"{path} не найден — скачайте данные в data/raw/")
     return path
@@ -53,13 +53,13 @@ def _parse_dates(df: pd.DataFrame, name: str) -> pd.DataFrame:
     return df
 
 
-def load(name: str, nrows: int | None = None) -> pd.DataFrame:
+def load(name: str, nrows: int | None = None, *, data_dir: Path = DATA_DIR) -> pd.DataFrame:
     """Читает data/raw/<name>.csv, оставляет нужные колонки и парсит даты."""
-    df = pd.read_csv(_path(name), usecols=COLUMNS.get(name), nrows=nrows, low_memory=False)
+    df = pd.read_csv(_path(name, data_dir), usecols=COLUMNS.get(name), nrows=nrows, low_memory=False)
     return _parse_dates(df, name)
 
 
-def iter_chunks(name: str, chunksize: int = 1_000_000) -> Iterator[pd.DataFrame]:
+def iter_chunks(name: str, chunksize: int = 1_000_000, *, data_dir: Path = DATA_DIR) -> Iterator[pd.DataFrame]:
     """Читает большую таблицу (например, Submissions) по частям."""
-    for chunk in pd.read_csv(_path(name), usecols=COLUMNS.get(name), chunksize=chunksize):
+    for chunk in pd.read_csv(_path(name, data_dir), usecols=COLUMNS.get(name), chunksize=chunksize):
         yield _parse_dates(chunk, name)

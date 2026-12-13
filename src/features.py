@@ -45,7 +45,8 @@ def team_features(teams: pd.DataFrame, members: pd.DataFrame, users: pd.DataFram
     return feats.join(team_sizes(members), how="outer")
 
 
-def submission_counts(teams: pd.DataFrame, competitions: pd.DataFrame, first_days: int = 7) -> pd.DataFrame:
+def submission_counts(teams: pd.DataFrame, competitions: pd.DataFrame, first_days: int = 7,
+                      *, chunks=None) -> pd.DataFrame:
     """Число посылок команды: всего и за первые first_days дней соревнования.
 
     Submissions очень большая, поэтому читаем её по частям.
@@ -55,7 +56,7 @@ def submission_counts(teams: pd.DataFrame, competitions: pd.DataFrame, first_day
     ).set_index("Id")["EnabledDate"]
 
     parts = []
-    for chunk in iter_chunks("Submissions"):
+    for chunk in iter_chunks("Submissions") if chunks is None else chunks:
         # в CSV флаг может прийти как bool или как строка "True"/"False" — приводим к строке
         after_deadline = chunk["IsAfterDeadline"].astype(str).str.lower().eq("true")
         chunk = chunk[~after_deadline]
@@ -63,5 +64,7 @@ def submission_counts(teams: pd.DataFrame, competitions: pd.DataFrame, first_day
         chunk = chunk.assign(early=(days >= 0) & (days < first_days))
         parts.append(chunk.groupby("TeamId").agg(n_subs=("early", "size"), n_subs_early=("early", "sum")))
 
+    if not parts:
+        return pd.DataFrame(columns=["n_subs", f"n_subs_first{first_days}d"])
     counts = pd.concat(parts).groupby(level=0).sum()
     return counts.rename(columns={"n_subs_early": f"n_subs_first{first_days}d"})

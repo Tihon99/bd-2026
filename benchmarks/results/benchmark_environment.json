@@ -1,0 +1,44 @@
+{
+  "cpu": "AMD Ryzen 7 5700X 8-Core Processor",
+  "physical_cores": 8,
+  "logical_cores": 16,
+  "ram_bytes": 34282184704,
+  "gpu_used": false,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "libraries": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2",
+    "pyarrow": "26.0.1"
+  },
+  "input_bytes": {
+    "Competitions": 184223769,
+    "Teams": 796709775,
+    "TeamMemberships": 442108958,
+    "Users": 2710142435,
+    "Submissions": 2727464636,
+    "CompetitionTags": 30906,
+    "Tags": 100939
+  },
+  "rows": {
+    "Competitions": 12794,
+    "Teams": 9658324,
+    "TeamMemberships": 9885450,
+    "Users": 34631475,
+    "Submissions": 19838654,
+    "CompetitionTags": 1315,
+    "Tags": 836
+  },
+  "feature_shape": [
+    458878,
+    7
+  ],
+  "featured_competitions": 303,
+  "repeats": 5,
+  "warmup_runs": 1,
+  "rss_interval_s": 0.025
+}

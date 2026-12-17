@@ -42,7 +42,7 @@ class PipelineTests(unittest.TestCase):
             "DeadlineDate": pd.to_datetime(["2023-12-01", "2024-02-01", "2024-03-01", "2024-06-01"]),
         })
         selected = competition_windows(competitions, pd.Timestamp("2024-01-01"), pd.Timestamp("2024-05-01"))
-        self.assertEqual(dict(zip(selected.Id, selected.period)), {1: "train", 3: "test"})
+        self.assertEqual(dict(zip(selected.Id, selected.period, strict=True)), {1: "train", 3: "test"})
 
     def test_temporal_feature_excludes_unknown_flags_and_day_seven(self):
         teams = pd.DataFrame({"EnabledDate": pd.to_datetime(["2024-01-01"])}, index=[10])

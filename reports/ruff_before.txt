@@ -1,0 +1,5 @@
+benchmarks\benchmark.py:22:5: C901 `worker` is too complex (15 > 10)
+src\team_report.py:5:33: F401 [*] `.competition_report.plot_counts` imported but unused
+tests\test_pipeline.py:45:31: B905 `zip()` without an explicit `strict=` parameter
+Found 3 errors.
+[*] 1 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).

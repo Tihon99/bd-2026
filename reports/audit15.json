@@ -1,0 +1,47 @@
+{
+  "Competitions": {
+    "rows": 12794,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "CompetitionTags": {
+    "rows": 1315,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "Tags": {
+    "rows": 836,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "Teams": {
+    "rows": 9658324,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "TeamMemberships": {
+    "rows": 9885450,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "Users": {
+    "rows": 34631475,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "Submissions": {
+    "rows": 19838654,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "Kernels": {
+    "rows": 2031514,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "KernelTags": {
+    "rows": 1087957,
+    "missing": 0,
+    "duplicates": 0
+  }
+}

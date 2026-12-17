@@ -1,0 +1,50 @@
+{
+  "Competitions": {
+    "local": 12794,
+    "source": 13155,
+    "common": 12794,
+    "local_only": 0,
+    "source_only": 361,
+    "equal_fields": 12794,
+    "fields": [
+      "Slug",
+      "HostSegmentTitle",
+      "EnabledDate"
+    ],
+    "sha256": [
+      "d00d68071e0741bdba40cef8d130efe8b7165586892837c4e27aac0fc3f9e04e",
+      "35319f564271f381ea1bdbd31800297f12f00ad4f5afbd00d38b1f6525ee0a35"
+    ]
+  },
+  "CompetitionTags": {
+    "local": 1315,
+    "source": 1326,
+    "common": 1315,
+    "local_only": 0,
+    "source_only": 11,
+    "equal_fields": 1315,
+    "fields": [
+      "CompetitionId",
+      "TagId"
+    ],
+    "sha256": [
+      "5e8745f89cf1774a55624d6aa27ffa41d61315ef58d2c783db48b48a84e977c5",
+      "94da9bea358cb647eed0d6a5bae9ec39f4bbe76f85b5f42df727e6c660ba6a82"
+    ]
+  },
+  "Tags": {
+    "local": 836,
+    "source": 838,
+    "common": 836,
+    "local_only": 0,
+    "source_only": 2,
+    "equal_fields": 836,
+    "fields": [
+      "Name"
+    ],
+    "sha256": [
+      "949519a1666664ac6f62baf21137dda54f5160bb322a1e8086f6e9a3cd0853e5",
+      "37c6f97449c6f856bdb9362ccc2e7706d3677d640ba65dba6e3c6c4150651aeb"
+    ]
+  }
+}

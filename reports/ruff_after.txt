@@ -1,0 +1,2 @@
+benchmarks\benchmark.py:22:5: C901 `worker` is too complex (15 > 10)
+Found 1 error.

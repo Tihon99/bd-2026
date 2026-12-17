@@ -2,7 +2,6 @@
 import argparse
 from pathlib import Path
 import pandas as pd
-from .competition_report import plot_counts
 
 
 def summarize(df):
